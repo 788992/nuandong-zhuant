@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>取暖器评测 | 暖冬守护专题</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "微软雅黑", sans-serif; }
+        body { background: #fff8f2; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* 导航栏 */
+        .nav {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(255,107,0,0.1);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-item {
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .nav-item:hover { color: #FF6B00; }
+        .nav-item.active { color: #FF6B00; }
+
+        /* 页面标题 */
+        .page-title {
+            padding: 30px 0;
+            border-bottom: 1px solid #ffe8cc;
+        }
+        .page-title h1 { font-size: 28px; color: #333; }
+
+        /* 评测内容 */
+        .review-content {
+            padding: 30px 0;
+        }
+        .review-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #ffe8cc;
+            box-shadow: 0 3px 12px rgba(255,107,0,0.05);
+        }
+        .review-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .review-img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .review-info {
+            flex: 1;
+        }
+        .review-name {
+            font-size: 20px;
+            color: #FF6B00;
+            margin-bottom: 10px;
+        }
+        .review-score {
+            font-size: 18px;
+            color: #FF6B00;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .review-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .feature-tag {
+            font-size: 14px;
+            background: #fff3e6;
+            color: #FF6B00;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        .review-text {
+            line-height: 1.6;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #ffe8cc;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="container">
+            <div class="nav-menu">
+                <div class="nav-item" onclick="location.href='guide1.html'">选购指南</div>
+                <div class="nav-item active">产品测评</div>
+                <div class="nav-item" onclick="location.href='case1.html'">用户体验</div>
+                <div class="nav-item" onclick="location.href='coupon.html'">福利社</div>
+                <div class="nav-item" onclick="location.href='policy.html'">售后保障</div>
+                <div class="nav-item" onclick="location.href='index.html'">返回首页</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面标题 -->
+    <div class="container page-title">
+        <h1>智能恒温取暖器深度评测</h1>
+    </div>
+
+    <!-- 评测内容 -->
+    <div class="container review-content">
+        <div class="review-card">
+            <div class="review-header">
+                <img src="https://cbu01.alicdn.com/img/ibank/O1CN01lrfSf81qyMYFR0PUn_!!3429945564-0-cib.310x310.jpg" class="review-img" alt="智能取暖器">
+                <div class="review-info">
+                    <div class="review-name">智能恒温取暖器</div>
+                    <div class="review-score">综合评分：4.9/5</div>
+                    <div class="review-features">
+                        <span class="feature-tag">全屋升温</span>
+                        <span class="feature-tag">智能控温</span>
+                        <span class="feature-tag">节能静音</span>
+                        <span class="feature-tag">IPX4防水</span>
+                    </div>
+                </div>
+            </div>
+            <div class="review-text">
+                <p>这款取暖器采用PTC陶瓷加热技术，30分钟可让20㎡房间升温至25℃，加热均匀无死角。智能恒温功能可根据环境温度自动调节功率，比普通取暖器节能30%。</p>
+                <p>运行噪音仅35分贝，相当于轻声说话，不影响休息。IPX4防水等级，可放置在浴室使用，适合多场景取暖。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="container">
+            暖冬守护专题 © 2025 版权所有
+        </div>
+    </div>
+</body>
+</html>

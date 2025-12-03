@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>售后政策 | 暖冬守护专题</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "微软雅黑", sans-serif; }
+        body { background: #fff8f2; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* 导航栏 */
+        .nav {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(255,107,0,0.1);
+        }
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-item {
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .nav-item:hover { color: #FF6B00; }
+        .nav-item.active { color: #FF6B00; }
+
+        /* 页面标题 */
+        .page-title {
+            padding: 30px 0;
+            border-bottom: 1px solid #ffe8cc;
+        }
+        .page-title h1 { font-size: 28px; color: #333; }
+
+        /* 政策内容 */
+        .policy-content {
+            padding: 30px 0;
+        }
+        .policy-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #ffe8cc;
+            box-shadow: 0 3px 12px rgba(255,107,0,0.05);
+        }
+        .policy-title {
+            font-size: 22px;
+            color: #FF6B00;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .policy-title i { font-size: 24px; }
+        .policy-list {
+            list-style: none;
+            line-height: 2;
+            font-size: 16px;
+        }
+        .policy-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        .policy-list li::before {
+            content: "•";
+            color: #FF6B00;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        .policy-note {
+            background: #fff3e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #E05A00;
+            font-size: 15px;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #ffe8cc;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="container">
+            <div class="nav-menu">
+                <div class="nav-item" onclick="location.href='guide1.html'">选购指南</div>
+                <div class="nav-item" onclick="location.href='review1.html'">产品测评</div>
+                <div class="nav-item" onclick="location.href='case1.html'">用户体验</div>
+                <div class="nav-item" onclick="location.href='coupon.html'">福利社</div>
+                <div class="nav-item active">售后保障</div>
+                <div class="nav-item" onclick="location.href='index.html'">返回首页</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页面标题 -->
+    <div class="container page-title">
+        <h1>暖冬专题售后保障政策</h1>
+    </div>
+
+    <!-- 政策内容 -->
+    <div class="container policy-content">
+        <div class="policy-card">
+            <div class="policy-title">
+                <i class="fas fa-shield-alt"></i>
+                退换货政策
+            </div>
+            <ul class="policy-list">
+                <li>自收到商品之日起7天内，商品完好、未使用且包装完整，支持无理由退货（定制商品除外）；</li>
+                <li>15天内商品出现质量问题（非人为损坏），可凭检测报告申请免费换货或维修；</li>
+                <li>退换货产生的运费：质量问题由商家承担，无理由退货由消费者承担（特殊活动商品除外）。</li>
+            </ul>
+            <div class="policy-note">
+                温馨提示：申请退换货时需保留商品原包装、配件及购买凭证，否则可能影响退换货流程。
+            </div>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title">
+                <i class="fas fa-tools"></i>
+                保修服务
+            </div>
+            <ul class="policy-list">
+                <li>智能取暖器、暖风机等核心产品享受2年全国联保服务，电热毯享受1年联保；</li>
+                <li>保修期内，非人为损坏的故障可享受免费维修、更换配件服务；</li>
+                <li>超出保修期的产品，提供终身成本价维修服务，仅收取配件费和人工费。</li>
+            </ul>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title">
+                <i class="fas fa-truck"></i>
+                物流与安装保障
+            </div>
+            <ul class="policy-list">
+                <li>全国大部分地区支持48小时内发货，偏远地区72小时内发货；</li>
+                <li>大件商品（如智能取暖器）提供送货上门服务，部分地区支持免费安装；</li>
+                <li>物流过程中造成的商品损坏，凭物流面单照片可申请补发或换货。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="container">
+            暖冬守护专题 © 2025 版权所有 | 售后咨询热线：400-888-8888
+        </div>
+    </div>
+</body>
+</html>

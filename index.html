@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暖冬守护专题 | 冬季家居温暖指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "微软雅黑", sans-serif; }
+        body { background: #fff8f2; color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* 导航栏 */
+        .nav {
+            background: #fff;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(255,107,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .nav-item {
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            padding: 5px 0;
+        }
+        .nav-item:hover { color: #FF6B00; }
+        .nav-item .submenu {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            background: #fff;
+            border: 1px solid #ffe8cc;
+            border-radius: 8px;
+            padding: 12px 0;
+            width: 180px;
+            box-shadow: 0 4px 12px rgba(255,107,0,0.08);
+            display: none;
+        }
+        .nav-item:hover .submenu { display: block; }
+        .submenu a {
+            display: block;
+            padding: 8px 20px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .submenu a:hover {
+            color: #FF6B00;
+            background: #fff3e6;
+        }
+
+        /* Banner */
+        .banner {
+            height: 400px;
+            background: linear-gradient(rgba(255,107,0,0.3), rgba(255,107,0,0.3)), 
+                        url("https://picsum.photos/id/1040/1200/400");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .banner-text {
+            color: #fff;
+            max-width: 600px;
+        }
+        .banner-text h1 { font-size: 36px; margin-bottom: 15px; line-height: 1.2; }
+        .banner-text p { font-size: 18px; margin-bottom: 20px; }
+        .banner-btn {
+            background: #FF6B00;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .banner-btn:hover { background: #E05A00; }
+
+        /* 内容区 */
+        .content {
+            padding: 30px 0;
+            display: flex;
+            gap: 25px;
+        }
+        .main { width: 80%; }
+        .side { width: 20%; }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #ffe8cc;
+            box-shadow: 0 3px 12px rgba(255,107,0,0.05);
+        }
+        .card-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title::before {
+            content: "";
+            width: 4px;
+            height: 20px;
+            background: #FF6B00;
+            border-radius: 2px;
+        }
+
+        /* 产品列表 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .product-item {
+            border: 1px solid #ffe8cc;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .product-item:hover { transform: translateY(-5px); }
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-name {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .product-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .tag {
+            font-size: 12px;
+            background: #fff3e6;
+            color: #FF6B00;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        .product-price {
+            font-size: 20px;
+            color: #FF6B00;
+            font-weight: bold;
+        }
+        .product-btn {
+            margin-top: 10px;
+            background: #fff3e6;
+            color: #FF6B00;
+            border: none;
+            padding: 8px 0;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+        }
+        .product-btn:hover {
+            background: #FF6B00;
+            color: #fff;
+        }
+
+        /* 侧边栏 */
+        .side-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ffe8cc;
+        }
+        .side-title {
+            font-size: 18px;
+            color: #FF6B00;
+            margin-bottom: 15px;
+        }
+        .side-list {
+            list-style: none;
+        }
+        .side-list li {
+            margin-bottom: 10px;
+        }
+        .side-list a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .side-list a:hover { color: #FF6B00; }
+        .coupon-box {
+            background: #fff3e6;
+            border: 2px dashed #FF6B00;
+            padding: 15px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .coupon-price {
+            font-size: 24px;
+            color: #FF6B00;
+            font-weight: bold;
+        }
+        .coupon-btn {
+            background: #FF6B00;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #fff;
+            padding: 30px 0;
+            border-top: 1px solid #ffe8cc;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="container">
+            <div class="nav-menu">
+                <div class="nav-item">
+                    选购指南
+                    <div class="submenu">
+                        <a href="guide1.html">按户型选</a>
+                        <a href="guide2.html">按预算选</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    产品测评
+                    <div class="submenu">
+                        <a href="review1.html">取暖器评测</a>
+                        <a href="review2.html">暖风机对比</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    用户体验
+                    <div class="submenu">
+                        <a href="case1.html">客厅案例</a>
+                        <a href="case2.html">卧室案例</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    福利社
+                    <div class="submenu">
+                        <a href="coupon.html">领优惠券</a>
+                        <a href="seckill.html">限时秒杀</a>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    售后保障
+                    <div class="submenu">
+                        <a href="policy.html">售后政策</a>
+                        <a href="service.html">在线客服</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="container">
+            <div class="banner-text">
+                <h1>暖冬守护计划</h1>
+                <p>精选冬季家居取暖好物，让每个角落都充满温暖</p>
+                <button class="banner-btn">立即选购</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内容区 -->
+    <div class="container content">
+        <!-- 主内容 -->
+        <div class="main">
+            <div class="card">
+                <div class="card-title">热门取暖产品</div>
+                <div class="product-grid">
+                    <div class="product-item">
+                        <img src="https://cbu01.alicdn.com/img/ibank/O1CN01lrfSf81qyMYFR0PUn_!!3429945564-0-cib.310x310.jpg" class="product-img" alt="智能取暖器">
+                        <div class="product-info">
+                            <div class="product-name">智能恒温取暖器</div>
+                            <div class="product-tags">
+                                <span class="tag">全屋升温</span>
+                                <span class="tag">智能控温</span>
+                            </div>
+                            <div class="product-price">¥599</div>
+                            <button class="product-btn" onclick="location.href='product-detail.html'">查看详情</button>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://imgservice.suning.cn/uimg1/b2c/image/dQtFFOt1ThTy0GvbUydpPg.jpg_800w_800h_4e" class="product-img" alt="轻音暖风机">
+                        <div class="product-info">
+                            <div class="product-name">轻音速热暖风机</div>
+                            <div class="product-tags">
+                                <span class="tag">小巧便携</span>
+                                <span class="tag">浴室可用</span>
+                            </div>
+                            <div class="product-price">¥299</div>
+                            <button class="product-btn" onclick="location.href='product-detail.html'">查看详情</button>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://img.alicdn.com/bao/uploaded/i2/2645901584/O1CN01pRZJxp1NZWFtHMHwg_!!0-item_pic.jpg" class="product-img" alt="安全电热毯">
+                        <div class="product-info">
+                            <div class="product-name">安全防护电热毯</div>
+                            <div class="product-tags">
+                                <span class="tag">定时关闭</span>
+                                <span class="tag">防水防漏</span>
+                            </div>
+                            <div class="product-price">¥199</div>
+                            <button class="product-btn" onclick="location.href='product-detail.html'">查看详情</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">产品测评推荐</div>
+                <p>「取暖器vs暖风机」冬季取暖设备怎么选？点击查看<a href="review1.html" style="color:#FF6B00;">完整评测</a></p>
+            </div>
+        </div>
+
+        <!-- 侧边栏 -->
+        <div class="side">
+            <div class="side-card">
+                <div class="side-title">专题导航</div>
+                <ul class="side-list">
+                    <li><a href="guide1.html">小户型取暖方案</a></li>
+                    <li><a href="case1.html">用户真实体验</a></li>
+                    <li><a href="coupon.html">领取暖冬优惠券</a></li>
+                </ul>
+            </div>
+            <div class="side-card">
+                <div class="side-title">暖冬专属券</div>
+                <div class="coupon-box">
+                    <div class="coupon-price">¥50</div>
+                    <p>满300元可用</p>
+                    <button class="coupon-btn" onclick="location.href='coupon.html'">立即领取</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="container">
+            暖冬守护专题 © 2025 版权所有
+        </div>
+    </div>
+</body>
+</html>

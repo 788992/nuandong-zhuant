@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暖冬限时秒杀 | 暖冬守护专题</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "微软雅黑", "PingFang SC", sans-serif; }
+        body { background: #fff8f2; color: #333; line-height: 1.5; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        /* 清除浮动 */
+        .clearfix::after { content: ""; display: block; clear: both; }
+
+        /* 导航栏 - 简洁统一 */
+        .nav {
+            background: #fff;
+            padding: 16px 0;
+            box-shadow: 0 2px 8px rgba(255,107,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+        }
+        .nav-item {
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-item:hover { color: #FF6B00; }
+        .nav-item.active { color: #FF6B00; }
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B00;
+            transition: width 0.3s ease;
+        }
+        .nav-item:hover::after, .nav-item.active::after { width: 100%; }
+
+        /* 秒杀头部 - 简洁聚焦 */
+        .seckill-header {
+            background: linear-gradient(135deg, #FF6B00 0%, #FF8A33 100%);
+            border-radius: 12px;
+            padding: 28px 32px;
+            color: #fff;
+            margin: 24px 0 36px;
+            box-shadow: 0 4px 12px rgba(255,107,0,0.15);
+        }
+        .seckill-title {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .seckill-title i { font-size: 28px; }
+        .countdown-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+        }
+        .countdown-label {
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        .countdown-box {
+            display: flex;
+            gap: 12px;
+        }
+        .countdown-unit {
+            background: #fff;
+            color: #FF6B00;
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .countdown-unit::after {
+            content: attr(data-unit);
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #FF6B00;
+            opacity: 0.8;
+        }
+        .countdown-colon {
+            font-size: 28px;
+            font-weight: 600;
+            animation: blink 1s infinite step-end;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .seckill-tips {
+            margin-top: 12px;
+            font-size: 14px;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 秒杀商品 - 规整统一 */
+        .seckill-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .seckill-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #ffe8cc;
+            box-shadow: 0 3px 10px rgba(255,107,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .seckill-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(255,107,0,0.1);
+            border-color: #ffd5b8;
+        }
+        .seckill-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ff4d4f;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            z-index: 1;
+        }
+        .seckill-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
+        }
+        .seckill-item:hover .seckill-img {
+            transform: scale(1.03);
+        }
+        .seckill-name {
+            font-size: 17px;
+            color: #333;
+            margin-bottom: 12px;
+            height: 42px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 1.5;
+        }
+        .seckill-price {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: baseline;
+        }
+        .price-now {
+            font-size: 24px;
+            color: #FF6B00;
+            font-weight: 700;
+        }
+        .price-old {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+        .seckill-stock {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .stock-progress {
+            width: 70px;
+            height: 6px;
+            background: #f5f5f5;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .stock-bar {
+            height: 100%;
+            background: #FF6B00;
+            transition: width 0.5s ease;
+        }
+        .seckill-btn {
+            background: #FF6B00;
+            color: #fff;
+            border: none;
+            padding: 11px 0;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .seckill-btn:hover {
+            background: #E05A00;
+            transform: scale(1.02);
+        }
+        .seckill-btn:disabled {
+            background: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* 页脚 - 简洁统一 */
+        .footer {
+            background: #fff;
+            padding: 28px 0;
+            border-top: 1px solid #ffe8cc;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            margin-top: 60px;
+        }
+
+        /* 响应式优化 - 避免错乱 */
+        @media (max-width: 992px) {
+            .seckill-list { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { gap: 24px; }
+            .seckill-header { padding: 20px 24px; }
+            .seckill-title { font-size: 22px; }
+            .countdown-unit { width: 48px; height: 48px; font-size: 22px; }
+            .seckill-list { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="container">
+            <div class="nav-menu">
+                <a href="guide1.html" class="nav-item">选购指南</a>
+                <a href="review1.html" class="nav-item">产品测评</a>
+                <a href="case1.html" class="nav-item">用户体验</a>
+                <a href="coupon.html" class="nav-item active">福利社</a>
+                <a href="policy.html" class="nav-item">售后保障</a>
+                <a href="index.html" class="nav-item">返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 秒杀头部 -->
+    <div class="container">
+        <div class="seckill-header">
+            <div class="seckill-title">
+                <i class="fas fa-bolt"></i>
+                暖冬限时秒杀
+            </div>
+            <div class="countdown-wrapper">
+                <div class="countdown-label">距离结束还有：</div>
+                <div class="countdown-box">
+                    <div class="countdown-unit" id="hours" data-unit="时">02</div>
+                    <div class="countdown-colon">:</div>
+                    <div class="countdown-unit" id="minutes" data-unit="分">30</div>
+                    <div class="countdown-colon">:</div>
+                    <div class="countdown-unit" id="seconds" data-unit="秒">45</div>
+                </div>
+            </div>
+            <div class="seckill-tips">
+                <i class="fas fa-info-circle"></i>
+                秒杀商品每人限购2件，库存有限，抢完即止 | 支持全国联保
+            </div>
+        </div>
+    </div>
+
+    <!-- 秒杀商品 -->
+    <div class="container seckill-list">
+        <div class="seckill-item">
+            <div class="seckill-tag">限时特惠</div>
+            <img src="https://imgservice.suning.cn/uimg1/b2c/image/dQtFFOt1ThTy0GvbUydpPg.jpg_800w_800h_4e" class="seckill-img" alt="轻音暖风机">
+            <div class="seckill-name">轻音速热暖风机 浴室可用 IPX4防水</div>
+            <div class="seckill-price">
+                <div class="price-now">¥249</div>
+                <div class="price-old">¥299</div>
+            </div>
+            <div class="seckill-stock">
+                <span>库存：</span>
+                <div class="stock-progress">
+                    <div class="stock-bar" style="width: 75%"></div>
+                </div>
+                <span>75%</span>
+            </div>
+            <button class="seckill-btn">立即抢购</button>
+        </div>
+        <div class="seckill-item">
+            <div class="seckill-tag">爆款直降</div>
+            <img src="https://img.alicdn.com/bao/uploaded/i2/2645901584/O1CN01pRZJxp1NZWFtHMHwg_!!0-item_pic.jpg" width="400px"height="200px"class="seckill-img" alt="安全电热毯">
+            <div class="seckill-name">安全防护电热毯 双人双控 定时断电</div>
+            <div class="seckill-price">
+                <div class="price-now">¥159</div>
+                <div class="price-old">¥199</div>
+            </div>
+            <div class="seckill-stock">
+                <span>库存：</span>
+                <div class="stock-progress">
+                    <div class="stock-bar" style="width: 40%"></div>
+                </div>
+                <span>40%</span>
+            </div>
+            <button class="seckill-btn">立即抢购</button>
+        </div>
+        <div class="seckill-item">
+            <div class="seckill-tag">新品秒杀</div>
+            <img src="https://cbu01.alicdn.com/img/ibank/O1CN01lrfSf81qyMYFR0PUn_!!3429945564-0-cib.310x310.jpg" class="seckill-img" alt="智能取暖器">
+            <div class="seckill-name">智能恒温取暖器 全屋升温 远程控制</div>
+            <div class="seckill-price">
+                <div class="price-now">¥549</div>
+                <div class="price-old">¥599</div>
+            </div>
+            <div class="seckill-stock">
+                <span>库存：</span>
+                <div class="stock-progress">
+                    <div class="stock-bar" style="width: 90%"></div>
+                </div>
+                <span>90%</span>
+            </div>
+            <button class="seckill-btn">立即抢购</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="container">
+            暖冬守护专题 © 2025 版权所有 | 秒杀商品支持7天质量问题退货 | 售后热线：400-888-8888
+        </div>
+    </div>
+
+    <script>
+        // 倒计时核心逻辑（精准稳定）
+        function startCountdown() {
+            let totalSeconds = 2 * 3600 + 30 * 60 + 45; // 初始2小时30分45秒
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const seckillBtns = document.querySelectorAll('.seckill-btn');
+
+            const timer = setInterval(() => {
+                totalSeconds--;
+                if (totalSeconds < 0) {
+                    clearInterval(timer);
+                    document.querySelector('.countdown-label').textContent = '秒杀已结束';
+                    document.querySelector('.countdown-box').style.display = 'none';
+                    document.querySelector('.seckill-tips').innerHTML = '<i class="fas fa-info-circle"></i> 本次秒杀活动已结束，敬请期待下次活动';
+                    seckillBtns.forEach(btn => {
+                        btn.disabled = true;
+                        btn.textContent = '已结束';
+                    });
+                    return;
+                }
+
+                // 计算并补零
+                const hours = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+                const minutes = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+                const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+
+                // 平滑更新数字
+                hoursEl.textContent = hours;
+                minutesEl.textContent = minutes;
+                secondsEl.textContent = seconds;
+            }, 1000);
+        }
+
+        // 页面加载后启动倒计时
+        window.addEventListener('load', startCountdown);
+    </script>
+</body>
+</html>
